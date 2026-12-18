@@ -1,0 +1,6 @@
+{
+  "name": "يلا إنكليزي - تعلّم الإنجليزية باللعب",
+  "description": "تطبيق تفاعلي ممتع لتعليم اللغة الإنجليزية للناطقين بالعربية بأسلوب الألعاب مع نطق صوتي واضح ومراحل متدرجة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

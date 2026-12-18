@@ -1,0 +1,379 @@
+@import "tailwindcss";
+
+@theme {
+  --font-arabic: "Cairo", system-ui, -apple-system, sans-serif;
+  --font-english: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-brand-blue: #1D4ED8;
+  --color-brand-blue-dark: #1E3A8A;
+  --color-brand-blue-soft: #EFF6FF;
+  --color-brand-blue-border: #BFDBFE;
+  --color-canvas: #F6F8FC;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #EEF2F7;
+  --color-ink: #141B29;
+  --color-ink-muted: #4E5B73;
+  --color-line: #E0E7F1;
+  --color-success: #15803D;
+  --color-success-dark: #11622F;
+  --color-success-soft: #F0FDF4;
+  --color-gold: #B45309;
+  --color-gold-soft: #FFFBEB;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-arabic);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  .font-en {
+    font-family: var(--font-english);
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible {
+    outline: 2px solid #1D4ED8;
+    outline-offset: 2px;
+  }
+}
+
+/* Tactile game-like 3D button press effects (compositor-friendly transform) */
+.game-btn-primary {
+  background-color: #1D4ED8;
+  color: #FFFFFF;
+  border-bottom: 4px solid #1E3A8A;
+  transition: transform 100ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease, border-bottom-width 80ms ease;
+}
+
+.game-btn-primary:hover:not(:disabled) {
+  background-color: #1E40AF;
+}
+
+.game-btn-primary:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.game-btn-secondary {
+  background-color: #FFFFFF;
+  color: #141B29;
+  border: 1.5px solid #D5DEEC;
+  border-bottom: 4px solid #C3CFE1;
+  transition: transform 100ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease, border-color 150ms ease, border-bottom-width 80ms ease;
+}
+
+.game-btn-secondary:hover:not(:disabled) {
+  background-color: #F4F8FF;
+  border-color: #1D4ED8;
+  border-bottom-color: #1E40AF;
+}
+
+.game-btn-secondary:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.game-btn-success {
+  background-color: #15803D;
+  color: #FFFFFF;
+  border-bottom: 4px solid #0E5E2C;
+  transition: transform 100ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease, border-bottom-width 80ms ease;
+}
+
+.game-btn-success:hover:not(:disabled) {
+  background-color: #137236;
+}
+
+.game-btn-success:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.game-tile {
+  background-color: #FFFFFF;
+  border: 1.5px solid #D8E1EE;
+  border-bottom: 3.5px solid #C4D0E2;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease, border-color 140ms ease;
+}
+
+.game-tile:hover:not(:disabled) {
+  border-color: #1D4ED8;
+  background-color: #F5F9FF;
+}
+
+.game-tile-frosted {
+  background-color: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(2px);
+}
+
+.game-tile-frosted:hover:not(:disabled) {
+  background-color: rgba(245, 249, 255, 0.88);
+}
+
+.game-tile:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 1.5px;
+}
+
+.game-tile-selected {
+  background-color: #EFF6FF;
+  border-color: #1D4ED8;
+  border-bottom-color: #1E3A8A;
+  color: #1E3A8A;
+}
+
+.game-tile-correct {
+  background-color: #F0FDF4;
+  border-color: #15803D;
+  border-bottom-color: #0E5E2C;
+  color: #115E2E;
+}
+
+.game-tile-wrong {
+  background-color: #FEF2F2;
+  border-color: #DC2626;
+  border-bottom-color: #991B1B;
+  color: #991B1B;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+@keyframes slideUpDrawer {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardBounce {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.animate-pop-in {
+  animation: popIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-shake {
+  animation: shakeX 320ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-slide-up {
+  animation: slideUpDrawer 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-card-bounce {
+  animation: cardBounce 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 3D card flip for Memory Game and Dictionary Flashcards */
+.flip-perspective {
+  perspective: 1000px;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+@keyframes mascotFloat {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg) scale(1); }
+  25% { transform: translateY(-6px) rotate(1.5deg) scale(1.015); }
+  50% { transform: translateY(-10px) rotate(-1deg) scale(1.025); }
+  75% { transform: translateY(-4px) rotate(2deg) scale(1.01); }
+}
+
+@keyframes mascotBackdropCute {
+  0%, 100% { transform: translateY(0) translateX(0) rotate(-3deg) scale(1); }
+  20% { transform: translateY(-10px) translateX(6px) rotate(2.5deg) scale(1.03); }
+  45% { transform: translateY(-3px) translateX(-5px) rotate(-2deg) scale(0.99); }
+  70% { transform: translateY(-12px) translateX(-3px) rotate(3deg) scale(1.04); }
+  88% { transform: translateY(-2px) translateX(4px) rotate(-1deg) scale(1.01); }
+}
+
+@keyframes mascotCheer {
+  0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+  25% { transform: translateY(-16px) scale(1.07) rotate(-4deg); }
+  55% { transform: translateY(-3px) scale(0.97) rotate(3deg); }
+  78% { transform: translateY(-11px) scale(1.04) rotate(-2deg); }
+}
+
+@keyframes mascotOops {
+  0%, 100% { transform: rotate(0deg) translateX(0); }
+  20% { transform: rotate(-7deg) translateX(-5px); }
+  45% { transform: rotate(7deg) translateX(5px); }
+  70% { transform: rotate(-4deg) translateX(-3px); }
+}
+
+@keyframes mascotThink {
+  0%, 100% { transform: rotate(-4deg) translateY(0); }
+  50% { transform: rotate(4deg) translateY(-6px); }
+}
+
+@keyframes mascotBlink {
+  0%, 42%, 47%, 90%, 95%, 100% { transform: scaleY(1); }
+  44.5%, 92.5% { transform: scaleY(0.08); }
+}
+
+@keyframes mascotWaveRight {
+  0%, 100% { transform: rotate(-22deg); }
+  50% { transform: rotate(-58deg); }
+}
+
+@keyframes mascotWaveLeft {
+  0%, 100% { transform: rotate(22deg); }
+  50% { transform: rotate(56deg); }
+}
+
+@keyframes mascotEarLeft {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-8deg); }
+  65% { transform: rotate(5deg); }
+}
+
+@keyframes mascotEarRight {
+  0%, 100% { transform: rotate(0deg); }
+  35% { transform: rotate(8deg); }
+  70% { transform: rotate(-5deg); }
+}
+
+@keyframes mascotSparkle {
+  0%, 100% { opacity: 0.45; transform: scale(0.88) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.14) rotate(8deg); }
+}
+
+.mascot-float {
+  animation: mascotFloat 3.1s ease-in-out infinite;
+}
+
+.mascot-backdrop-cute {
+  animation: mascotBackdropCute 4.8s ease-in-out infinite;
+}
+
+.mascot-cheer {
+  animation: mascotCheer 0.78s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.mascot-oops {
+  animation: mascotOops 0.56s ease-in-out 2;
+}
+
+.mascot-think {
+  animation: mascotThink 2.8s ease-in-out infinite;
+}
+
+.mascot-eyes {
+  transform-origin: 100px 98px;
+  animation: mascotBlink 4.2s ease-in-out infinite;
+}
+
+.mascot-wave-right {
+  transform-origin: 156px 124px;
+  animation: mascotWaveRight 1.45s ease-in-out infinite;
+}
+
+.mascot-wave-left {
+  transform-origin: 44px 124px;
+  animation: mascotWaveLeft 1.65s ease-in-out infinite;
+}
+
+.mascot-ear-left {
+  transform-origin: 72px 62px;
+  animation: mascotEarLeft 2.4s ease-in-out infinite;
+}
+
+.mascot-ear-right {
+  transform-origin: 128px 62px;
+  animation: mascotEarRight 2.6s ease-in-out infinite;
+}
+
+.mascot-ear-left-joy {
+  transform-origin: 72px 62px;
+  animation: mascotEarLeft 0.7s ease-in-out infinite;
+}
+
+.mascot-ear-right-joy {
+  transform-origin: 128px 62px;
+  animation: mascotEarRight 0.7s ease-in-out infinite;
+}
+
+.mascot-sparkle {
+  transform-origin: 100px 65px;
+  animation: mascotSparkle 1.1s ease-in-out infinite;
+}
+
+@keyframes mascotThumbUp {
+  0% { transform: scale(0.4) rotate(-25deg); opacity: 0; }
+  45% { transform: scale(1.18) rotate(8deg); opacity: 1; }
+  70% { transform: scale(0.95) rotate(-4deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.mascot-thumb-up {
+  transform-origin: 162px 124px;
+  animation: mascotThumbUp 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards, mascotWaveRight 1.3s ease-in-out 0.55s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
